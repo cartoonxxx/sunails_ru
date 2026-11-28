@@ -368,21 +368,33 @@ function go(dir){
  var idx=Math.round(track.scrollLeft/step)+dir;
  while(idx>=2*N)idx-=N;
  while(idx<N)idx+=N;
+ savePos(idx);
  animateTo(idx*step);
 }
 document.getElementById('sPrev').addEventListener('click',function(){go(-1);});
 document.getElementById('sNext').addEventListener('click',function(){go(1);});
 
-/* --- Старт со случайного сторис для нового посетителя ---
-   Новый посетитель = нет метки в sessionStorage (в рамках одной
-   сессии лента не перескакивает). Если нужно рандомить при каждом
-   обновлении страницы — просто уберите проверку sessionStorage. */
+/* --- Позиция карусели: восстановление и сохранение ---
+   Ключ sn_pos хранит индекс последнего сторис (плитки и сторис
+   совпадают по порядку). Новый посетитель — случайный старт,
+   вернувшийся — продолжает с сохранённой позиции. */
+function savePos(idx){
+ try{sessionStorage.setItem('sn_pos',String(((idx%N)+N)%N));}catch(err){}
+}
 (function(){
  calcStep();
- var random=true;
- try{random=!sessionStorage.getItem('sn_seen');if(random)sessionStorage.setItem('sn_seen','1');}catch(err){}
- if(random)track.scrollLeft=(N+Math.floor(Math.random()*N))*step;
- else track.scrollLeft=N*step;
+ var saved=null;
+ try{
+  var v=sessionStorage.getItem('sn_pos');
+  if(v!==null&&!isNaN(parseInt(v,10)))saved=((parseInt(v,10)%N)+N)%N;
+ }catch(err){}
+ if(saved!==null){
+  track.scrollLeft=(N+saved)*step;
+ }else{
+  var r=Math.floor(Math.random()*N);
+  track.scrollLeft=(N+r)*step;
+  savePos(r);
+ }
 })();
 
 /* --- Автопрокрутка ленты (ПК и телефон, кольцо) --- */
@@ -438,6 +450,7 @@ window.addEventListener('pointerup',function(e){
   var idx=Math.round(raw/step);
   while(idx>=2*N)idx-=N;
   while(idx<N)idx+=N;
+  savePos(idx);
   animateTo(idx*step);
  }
 });
@@ -454,7 +467,12 @@ track.addEventListener('wheel',function(e){
   track.scrollLeft+=d;
   wrapView();
   if(snapT)clearTimeout(snapT);
-  snapT=setTimeout(function(){calcStep();animateTo(Math.round(track.scrollLeft/step)*step);},150);
+  snapT=setTimeout(function(){
+   calcStep();
+   var idx=Math.round(track.scrollLeft/step);
+   savePos(idx);
+   animateTo(idx*step);
+  },150);
  }
 },{passive:false});
 track.addEventListener('scroll',function(){
@@ -467,6 +485,7 @@ track.addEventListener('scroll',function(){
   var idx=Math.round(track.scrollLeft/step);
   while(idx>=2*N)idx-=N;
   while(idx<N)idx+=N;
+  savePos(idx);
   var t=idx*step;
   if(t!==track.scrollLeft)animateTo(t);
  },170);
@@ -508,6 +527,7 @@ function openStory(i,fromEl){
  setLock(true);
  sZm.reset();
  curStory=i;fIdx=0;fP=null;fPinch=false;wAcc=0;
+ savePos(i);
  sf.innerHTML='';pg.innerHTML='';
  STORIES[i].slides.forEach(function(u){
   var d=document.createElement('div');d.className='slide';
@@ -663,12 +683,20 @@ document.getElementById('expWork').addEventListener('click',function(e){
  openFS(wImg.getAttribute('src'));
 });
 
-/* --- Закрытие: блокировка страницы снимается сразу --- */
+/* --- Закрытие оверлеев ---
+   После закрытия окна сторис карусель плавно возвращается к той
+   плитке, которую смотрели, и продолжает с неё. */
 function closeOv(o){
  o.classList.remove('show');
  overlayOpen=false;pausedUntil=performance.now()+AUTO_PAUSE_MS;
  setLock(false);
  sZm.reset();wZm.reset();
+ if(o===so){
+  calcStep();
+  wrapView();
+  var target=(N+curStory)*step;
+  if(Math.abs(target-track.scrollLeft)>2)animateTo(target);
+ }
  setTimeout(function(){o.classList.remove('open');},320);
 }
 document.querySelectorAll('[data-close]').forEach(function(el){
@@ -697,6 +725,7 @@ document.addEventListener('touchmove',function(e){
 
 window.addEventListener('resize',function(){
  calcStep();
+ wrapView();
  if(so.classList.contains('open')){fWcalc();fGo(fIdx);}
 });
 
@@ -717,6 +746,7 @@ window.addEventListener('keydown',function(e){
 </script>
 </body>
 </html>
+
 
 
 
