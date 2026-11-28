@@ -141,7 +141,7 @@ footer{padding:20px;text-align:center;font-size:13px;color:#b39088}
 </div>
 <button class="arr" id="sNext" aria-label="вперёд">›</button>
 </div>
-<p class="hint">Листайте ленту — и нажмите на квадратик, чтобы посмотреть сторис</p>
+<p class="hint">Лента крутится по кругу — нажмите на квадратик, чтобы посмотреть сторис</p>
 </div></section>
 
 <section id="works" class="sec"><div class="wrap">
@@ -322,9 +322,17 @@ function bindPinch(box,zm){
  },{passive:false});
 }
 
-/* --- Лента сторис на главной --- */
+/* --- Лента сторис на главной: бесконечное кольцо ---
+   Набор плиток клонируется: копия ПЕРЕД оригиналом и копия ПОСЛЕ.
+   Видима всегда «средняя» копия; выход за её границы мгновенно
+   переносится на идентичный клон — визуально кольцо бесконечно. */
 var track=document.getElementById('strack');
+var N=STORIES.length;
+var orig=Array.prototype.slice.call(track.children);
+orig.forEach(function(t){track.insertBefore(t.cloneNode(true),track.firstChild);});
+orig.forEach(function(t){track.appendChild(t.cloneNode(true));});
 var tiles=Array.prototype.slice.call(track.querySelectorAll('.story-tile'));
+
 var step=216,anim=null,snapT=null,moved=false,dragging=false;
 function calcStep(){
  var r=tiles[0].getBoundingClientRect();
@@ -332,37 +340,60 @@ function calcStep(){
  step=r.width+gap;
 }
 function maxScroll(){return track.scrollWidth-track.clientWidth;}
+/* Возврат прокрутки в окно средней копии: [N*step, 2N*step) */
+function wrapView(){
+ if(step<=0)return;
+ var s=track.scrollLeft,lo=N*step,hi=2*N*step;
+ while(s>=hi)s-=N*step;
+ while(s<lo)s+=N*step;
+ track.scrollLeft=s;
+}
 function animateTo(target){
  if(anim)cancelAnimationFrame(anim);
+ wrapView();
  var start=track.scrollLeft,d=target-start;
  if(Math.abs(d)<2){track.scrollLeft=target;anim=null;return;}
  var t0=performance.now(),dur=Math.min(700,250+Math.abs(d));
  function fr(t){
   var p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);
   track.scrollLeft=start+d*e;
+  wrapView();
   if(p<1)anim=requestAnimationFrame(fr);else anim=null;
  }
  anim=requestAnimationFrame(fr);
 }
 function go(dir){
  calcStep();
- var snapped=Math.round(track.scrollLeft/step)*step;
- var target=Math.max(0,Math.min(maxScroll(),snapped+dir*step));
- animateTo(target);
+ wrapView();
+ var idx=Math.round(track.scrollLeft/step)+dir;
+ while(idx>=2*N)idx-=N;
+ while(idx<N)idx+=N;
+ animateTo(idx*step);
 }
 document.getElementById('sPrev').addEventListener('click',function(){go(-1);});
 document.getElementById('sNext').addEventListener('click',function(){go(1);});
 
-/* --- Автопрокрутка ленты (ПК и телефон) --- */
+/* --- Старт со случайного сторис для нового посетителя ---
+   Новый посетитель = нет метки в sessionStorage (в рамках одной
+   сессии лента не перескакивает). Если нужно рандомить при каждом
+   обновлении страницы — просто уберите проверку sessionStorage. */
+(function(){
+ calcStep();
+ var random=true;
+ try{random=!sessionStorage.getItem('sn_seen');if(random)sessionStorage.setItem('sn_seen','1');}catch(err){}
+ if(random)track.scrollLeft=(N+Math.floor(Math.random()*N))*step;
+ else track.scrollLeft=N*step;
+})();
+
+/* --- Автопрокрутка ленты (ПК и телефон, кольцо) --- */
 var overlayOpen=false,pausedUntil=0,autoT=null,lastAutoT=0;
 function autoLoop(t){
  if(!lastAutoT)lastAutoT=t;
  var dt=t-lastAutoT;lastAutoT=t;
  if(!dragging&&!anim&&!overlayOpen&&performance.now()>=pausedUntil&&document.visibilityState==='visible'){
   var max=maxScroll();
-  if(max<=1){track.scrollLeft=0;}
-  else if(track.scrollLeft>=max-1){track.scrollLeft=0;}
-  else track.scrollLeft=Math.min(max,track.scrollLeft+AUTO_SPEED*dt/1000);
+  if(max>1)track.scrollLeft=Math.min(max,track.scrollLeft+AUTO_SPEED*dt/1000);
+  wrapView();
  }
  autoT=requestAnimationFrame(autoLoop);
 }
@@ -371,6 +402,8 @@ function touchPause(){pausedUntil=performance.now()+AUTO_PAUSE_MS;}
 
 var downX=0,downS=0,vel=0,lastX=0,lastT=0;
 track.addEventListener('pointerdown',function(e){
+ calcStep();
+ wrapView();
  downX=e.clientX;downS=track.scrollLeft;dragging=true;moved=false;vel=0;
  lastX=e.clientX;lastT=performance.now();
  if(anim){cancelAnimationFrame(anim);anim=null;}
@@ -383,7 +416,13 @@ window.addEventListener('pointermove',function(e){
  if(Math.abs(dx)>8)moved=true;
  if(!moved)return;
  if(e.cancelable)e.preventDefault();
- track.scrollLeft=downS-dx;
+ /* Держим позицию внутри окна средней копии: при выходе за край
+    сдвигаем базу на ширину набора — визуально лента бесконечна */
+ var target=downS-dx;
+ var lo=N*step,hi=2*N*step;
+ while(target<lo){target+=N*step;downS+=N*step;}
+ while(target>=hi){target-=N*step;downS-=N*step;}
+ track.scrollLeft=target;
  var now=performance.now();
  vel=(e.clientX-lastX)/Math.max(1,now-lastT);
  lastX=e.clientX;lastT=now;
@@ -394,9 +433,12 @@ window.addEventListener('pointerup',function(e){
  touchPause();
  if(moved){
   calcStep();
+  wrapView();
   var raw=downS-(e.clientX-downX)-vel*160;
-  var target=Math.max(0,Math.min(maxScroll(),Math.round(raw/step)*step));
-  animateTo(target);
+  var idx=Math.round(raw/step);
+  while(idx>=2*N)idx-=N;
+  while(idx<N)idx+=N;
+  animateTo(idx*step);
  }
 });
 track.addEventListener('pointercancel',function(){dragging=false;track.classList.remove('dragging');touchPause();});
@@ -410,22 +452,28 @@ track.addEventListener('wheel',function(e){
  if((dir>0&&track.scrollLeft<max-1)||(dir<0&&track.scrollLeft>1)){
   e.preventDefault();
   track.scrollLeft+=d;
+  wrapView();
   if(snapT)clearTimeout(snapT);
   snapT=setTimeout(function(){calcStep();animateTo(Math.round(track.scrollLeft/step)*step);},150);
  }
 },{passive:false});
 track.addEventListener('scroll',function(){
  if(dragging||anim)return;
+ wrapView();
  if(snapT)clearTimeout(snapT);
  snapT=setTimeout(function(){
   if(dragging||anim)return;
   calcStep();
-  var t=Math.round(track.scrollLeft/step)*step;
+  var idx=Math.round(track.scrollLeft/step);
+  while(idx>=2*N)idx-=N;
+  while(idx<N)idx+=N;
+  var t=idx*step;
   if(t!==track.scrollLeft)animateTo(t);
  },170);
 });
 
-/* --- Просмотр сторис: клик по плитке открывает окно --- */
+/* --- Просмотр сторис: клик по плитке открывает окно ---
+   Плитки в ленте утроены клонами, поэтому индекс приводим по модулю N */
 var so=document.getElementById('storyOvl'),sv=document.getElementById('storyView');
 var sl=document.getElementById('slides'),sf=document.getElementById('sf'),pg=document.getElementById('prog');
 var cap=document.getElementById('cap');
@@ -483,7 +531,7 @@ function openStory(i,fromEl){
  });});
 }
 tiles.forEach(function(t,i){
- t.addEventListener('click',function(){openStory(i,t);});
+ t.addEventListener('click',function(){openStory(i%N,t);});
 });
 
 /* Свайп по кадрам: мышь и палец через pointer-события.
@@ -648,6 +696,7 @@ document.addEventListener('touchmove',function(e){
 },{passive:false});
 
 window.addEventListener('resize',function(){
+ calcStep();
  if(so.classList.contains('open')){fWcalc();fGo(fIdx);}
 });
 
