@@ -74,5 +74,15 @@ footer{padding:20px;text-align:center;font-size:13px;color:#b39088}
 .lb.open{display:flex}
 .lb img{max-width:96vw;max-height:96vh;object-fit:contain;border-radius:10px;touch-action:none}
 .lb::after{content:'✕';position:absolute;top:14px;right:18px;color:#fff;font-size:26px}
+/* === ФИКС ШИРИНЫ: блоки контента центруются и держат отступы
+   сами, независимо от того, обёрнуты ли они в .wrap === */
+article{max-width:920px;margin:0 auto}
+.works{max-width:920px;margin:0 auto}
+.similar{max-width:920px;margin:0 auto}
+.pgbar{max-width:920px;margin:18px auto 0}
+@media(max-width:760px){
+article,.similar{padding:0 14px}
+.works{padding:0 14px}
+}
 
 
