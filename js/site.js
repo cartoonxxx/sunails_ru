@@ -1,55 +1,40 @@
-/* Sun Nails — единственный скрипт: меню, лайтбокс, пагинация */
 (function(){
 "use strict";
-
-/* 1. Бургер-меню */
-var burger=document.querySelector('.burger'),menu=document.querySelector('.menu');
-if(burger&&menu){
- burger.addEventListener('click',function(e){
-  e.stopPropagation();
-  menu.classList.toggle('open');
-  burger.setAttribute('aria-expanded',menu.classList.contains('open'));
- });
- document.addEventListener('click',function(e){
-  if(!menu.contains(e.target))menu.classList.remove('open');
- });
+/* Бургер-меню */
+var b=document.querySelector('.burger'),m=document.querySelector('.menu');
+if(b&&m){
+ b.addEventListener('click',function(e){e.stopPropagation();m.classList.toggle('open');});
+ document.addEventListener('click',function(e){if(!m.contains(e.target))m.classList.remove('open');});
 }
-
-/* 2. Лайтбокс: любой элемент с data-full открывает полноразмерную картинку.
-   Картинка влезает в экран (object-fit:contain), закрытие — клик или Esc */
+/* Лайтбокс: клик по элементу с data-full открывает полное фото (влезает в экран) */
 var lb=document.createElement('div');lb.className='lb';
-var lbImg=document.createElement('img');lbImg.alt='';
-lb.appendChild(lbImg);document.body.appendChild(lb);
+var im=document.createElement('img');im.alt='';
+lb.appendChild(im);document.body.appendChild(lb);
 document.addEventListener('click',function(e){
- var t=e.target.closest('[data-full]');
- if(!t)return;
- e.preventDefault();
- lbImg.src=t.getAttribute('data-full');
- lb.classList.add('open');
+ var t=e.target.closest('[data-full]');if(!t)return;
+ e.preventDefault();im.src=t.getAttribute('data-full');lb.classList.add('open');
 });
-lb.addEventListener('click',function(){lb.classList.remove('open');lbImg.src='';});
+lb.addEventListener('click',function(){lb.classList.remove('open');im.src='';});
 document.addEventListener('keydown',function(e){
- if(e.key==='Escape'&&lb.classList.contains('open')){lb.classList.remove('open');lbImg.src='';}
+ if(e.key==='Escape'&&lb.classList.contains('open')){lb.classList.remove('open');im.src='';}
 });
-
-/* 3. Пагинация работ (works.html): 4/8/12 статей на страницу */
-var grid=document.getElementById('worksGrid');
-if(grid){
- var cards=[].slice.call(grid.children),page=0;
+/* Пагинация работ: 4/8/12 на страницу */
+var g=document.getElementById('worksGrid');
+if(g){
+ var cards=[].slice.call(g.children),page=0;
  var sel=document.getElementById('perPage'),info=document.getElementById('pgInfo'),
-     prev=document.getElementById('pgPrev'),next=document.getElementById('pgNext');
+     pv=document.getElementById('pgPrev'),nx=document.getElementById('pgNext');
  function render(){
-  var per=+sel.value,total=cards.length,pages=Math.ceil(total/per);
+  var per=+sel.value,pages=Math.ceil(cards.length/per);
   page=Math.min(page,pages-1);
-  cards.forEach(function(c,i){
-   c.style.display=(i>=page*per&&i<(page+1)*per)?'':'none';
-  });
-  info.textContent='Показаны '+(page*per+1)+'–'+Math.min(total,(page+1)*per)+' из '+total;
-  prev.disabled=page===0;next.disabled=page===pages-1;
+  cards.forEach(function(c,i){c.style.display=(i>=page*per&&i<(page+1)*per)?'':'none';});
+  info.textContent='Показаны '+(page*per+1)+'–'+Math.min(cards.length,(page+1)*per)+' из '+cards.length;
+  pv.disabled=page===0;nx.disabled=page===pages-1;
  }
  sel.addEventListener('change',function(){page=0;render();});
- prev.addEventListener('click',function(){page--;render();});
- next.addEventListener('click',function(){page++;render();});
+ pv.addEventListener('click',function(){page--;render();});
+ nx.addEventListener('click',function(){page++;render();});
  render();
 }
 })();
+
