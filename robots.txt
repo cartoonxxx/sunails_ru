@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sunails.ru/sitemap.xml
