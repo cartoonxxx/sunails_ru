@@ -1,12 +1,10 @@
 (function(){
 "use strict";
-/* Бургер-меню */
 var b=document.querySelector('.burger'),m=document.querySelector('.menu');
 if(b&&m){
  b.addEventListener('click',function(e){e.stopPropagation();m.classList.toggle('open');});
  document.addEventListener('click',function(e){if(!m.contains(e.target))m.classList.remove('open');});
 }
-/* Лайтбокс: клик по элементу с data-full открывает полное фото (влезает в экран) */
 var lb=document.createElement('div');lb.className='lb';
 var im=document.createElement('img');im.alt='';
 lb.appendChild(im);document.body.appendChild(lb);
@@ -18,7 +16,6 @@ lb.addEventListener('click',function(){lb.classList.remove('open');im.src='';});
 document.addEventListener('keydown',function(e){
  if(e.key==='Escape'&&lb.classList.contains('open')){lb.classList.remove('open');im.src='';}
 });
-/* Пагинация работ: 4/8/12 на страницу */
 var g=document.getElementById('worksGrid');
 if(g){
  var cards=[].slice.call(g.children),page=0;
@@ -37,4 +34,5 @@ if(g){
  render();
 }
 })();
+
 
