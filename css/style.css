@@ -132,4 +132,19 @@ table.req td:first-child{color:var(--muted);width:220px}
 }
 .tile-go{position:absolute;right:10px;bottom:10px;z-index:2;background:rgba(255,255,255,.85);
 color:#b3564e;font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px}
+.gal{position:fixed;inset:0;z-index:30;overflow-y:scroll;scroll-snap-type:y mandatory;
+background:#170909;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal-item{height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overflow:hidden}
+.gal-item img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gal-cap{position:absolute;left:16px;right:16px;bottom:30px;z-index:2;color:#fff;font-weight:600;
+font-size:16px;text-align:center;text-shadow:0 1px 10px rgba(40,15,15,.7)}
+.gal-nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;
+align-items:center;padding:10px 14px;background:linear-gradient(rgba(23,9,9,.75),transparent)}
+.gal-back{color:#fff;font-weight:700;text-decoration:none;background:rgba(255,255,255,.16);
+padding:8px 16px;border-radius:999px}
+#galCount{color:#fff;font-size:14px;opacity:.9}
+.pgnum{border:1.5px solid #2B5CFF;background:#fff;color:#2B5CFF;font-weight:600;
+border-radius:999px;padding:4px 12px;cursor:pointer}
+.pgnum.on{background:#2B5CFF;color:#fff}
 
