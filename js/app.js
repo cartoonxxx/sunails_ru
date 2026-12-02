@@ -255,7 +255,8 @@ if(so){
 
  /* Esc и стрелки */
  window.addEventListener('keydown',function(e){
-  if(fsO.classList.contains('open')){if(e.key==='Escape')closeFS();return;}
+  if(fsO&&fsO.classList.contains('open')){
+{if(e.key==='Escape')closeFS();return;}
   if(!so.classList.contains('open'))return;
   if(e.key==='Escape')closeStory();
   if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();fGo(fIdx+1);}
