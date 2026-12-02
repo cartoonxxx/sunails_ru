@@ -155,7 +155,7 @@ if(so){
   fIdx=Math.max(0,Math.min(n-1,i));
   renderF();updSegs();
  }
- function openStory(i,fromEl){
+ window.openStory=function(i,fromEl){
   overlayOpen=true;curStory=i;fIdx=0;
   setLock(true);
   fv.style.transform='';
@@ -183,7 +183,7 @@ if(so){
    fH=sl.clientHeight||1;fGo(0);so.classList.add('show');
   });});
  }
- function closeStory(){
+ function closeStory(){};
   so.classList.remove('show');
   overlayOpen=false;setLock(false);
   setTimeout(function(){so.classList.remove('open');},320);
