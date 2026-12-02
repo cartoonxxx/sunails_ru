@@ -12,13 +12,12 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<!-- ПРАВКА МЕНЮ: тот же список -->
 <nav class="nav"><div class="nav-in">
 <div class="logo">☀ Sun Nails</div>
 <button class="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
 <ul class="menu">
 <li><a href="index.html">Главная</a></li>
-<li><a href="stories.html">Сторис</a></li>
+<li><a href="stories.html" class="on">Сторис</a></li>
 <li><a href="works.html">Работы</a></li>
 <li><a href="about.html">О себе</a></li>
 <li><a href="contacts.html">Контакты и реквизиты</a></li>
@@ -27,20 +26,18 @@
 
 <div class="wrap sec">
 <h2>Сторис</h2>
-<!-- data-full = полноразмерный файл, src = превью. Каждый <a> — отдельная сторис -->
 <div class="sgrid">
-<a class="sitem" data-full="images/nudoviy_nejno_rozoviy_foto.jpeg"><img src="images/nudoviy_nejno_rozoviy_prevyu.jpeg" alt="Нюдовый нежно-розовый маникюр" loading="lazy" decoding="async"></a>
-<a class="sitem" data-full="images/manikur_nudoviy_rozoviy_c_dizaynom_foto.jpeg"><img src="images/manikur_nudoviy_rozoviy_c_dizaynom_prev.jpeg" alt="Нюдовый розовый маникюр с дизайном" loading="lazy" decoding="async"></a>
-<a class="sitem" data-full="images/molochniy_ottenok_manikura_s_tsvetochnim_risunkom_foto.jpeg"><img src="images/molochniy_ottenok_manikura_s_tsvetochnim_risunkom_prev.jpeg" alt="Молочный маникюр со стемпингом" loading="lazy" decoding="async"></a>
-<a class="sitem" data-full="images/dlinnie_hernie_stileti_foto.jpeg"><img src="images/dlinnie_hernie_stileti_prev.jpeg" alt="Длинные чёрные стилеты" loading="lazy" decoding="async"></a>
-<a class="sitem" data-full="images/skvo_oval_na_korotkie_nogti_plus_dizain_slaider_foto.jpeg"><img src="images/skvo_oval_na_korotkie_nogti_plus_dizain_slaider_prev.jpeg" alt="Скво овал на коротких ногтях со слайдером" loading="lazy" decoding="async"></a>
-<a class="sitem" data-full="images/chetkii_kvadrat_na_korotkie_nogti_plus_dizain_ruchnaya_rospis_foto.jpeg"><img src="images/chetkii_kvadrat_na_korotkie_nogti_plus_dizain_ruchnaya_rospis_prev.jpeg" alt="Квадрат на коротких ногтях с ручной росписью" loading="lazy" decoding="async"></a>
-<a class="sitem" data-full="images/sinie_vintajnie_stileti_foto.jpeg"><img src="images/sinie_vintajnie_stileti_foto.jpeg" alt="Синие витражные стилеты" loading="lazy" decoding="async"></a>
-<a class="sitem" data-full="images/kvadrat_plus_gel_lak_s_blestkami_foto.jpeg"><img src="images/kvadrat_plus_gel_lak_s_blestkami_prev.jpeg" alt="Красный гель-лак с блёстками на квадратных ногтях" loading="lazy" decoding="async"></a>
-<a class="sitem" data-full="images/molochniy_na_korotkie_nogti_foto.jpeg"><img src="images/molochniy_na_korotkie_nogti_prev.jpeg" alt="Молочный маникюр на коротких ногтях" loading="lazy" decoding="async"></a>
+<a class="sitem" data-full="images/nudoviy_nejno_rozoviy_foto.jpeg"><span class="ph"><img src="images/nudoviy_nejno_rozoviy_prevyu.jpeg" alt="Нюдовый нежно-розовый маникюр" loading="lazy"></span><span class="cap">Нюдовый нежно-розовый</span></a>
+<a class="sitem" data-full="images/manikur_nudoviy_rozoviy_c_dizaynom_foto.jpeg"><span class="ph"><img src="images/manikur_nudoviy_rozoviy_c_dizaynom_prev.jpeg" alt="Нюдовый розовый маникюр с дизайном" loading="lazy"></span><span class="cap">Нюдовый розовый с дизайном</span></a>
+<a class="sitem" data-full="images/molochniy_ottenok_manikura_s_tsvetochnim_risunkom_foto.jpeg"><span class="ph"><img src="images/molochniy_ottenok_manikura_s_tsvetochnim_risunkom_prev.jpeg" alt="Молочный маникюр со стемпингом" loading="lazy"></span><span class="cap">Молочный оттенок со стемпингом</span></a>
+<a class="sitem" data-full="images/dlinnie_hernie_stileti_foto.jpeg"><span class="ph"><img src="images/dlinnie_hernie_stileti_prev.jpeg" alt="Длинные чёрные стилеты" loading="lazy"></span><span class="cap">Длинные чёрные стилеты</span></a>
+<a class="sitem" data-full="images/skvo_oval_na_korotkie_nogti_plus_dizain_slaider_foto.jpeg"><span class="ph"><img src="images/skvo_oval_na_korotkie_nogti_plus_dizain_slaider_prev.jpeg" alt="Скво овал на коротких ногтях со слайдером" loading="lazy"></span><span class="cap">Скво овал на короткие ногти</span></a>
+<a class="sitem" data-full="images/chetkii_kvadrat_na_korotkie_nogti_plus_dizain_ruchnaya_rospis_foto.jpeg"><span class="ph"><img src="images/chetkii_kvadrat_na_korotkie_nogti_plus_dizain_ruchnaya_rospis_prev.jpeg" alt="Квадрат на коротких ногтях с ручной росписью" loading="lazy"></span><span class="cap">Квадрат с ручной росписью</span></a>
+<a class="sitem" data-full="images/sinie_vintajnie_stileti_foto.jpeg"><span class="ph"><img src="images/sinie_vintajnie_stileti_foto.jpeg" alt="Синие витражные стилеты" loading="lazy"></span><span class="cap">Синие витражные стилеты</span></a>
+<a class="sitem" data-full="images/kvadrat_plus_gel_lak_s_blestkami_foto.jpeg"><span class="ph"><img src="images/kvadrat_plus_gel_lak_s_blestkami_prev.jpeg" alt="Красный гель-лак с блёстками на квадратных ногтях" loading="lazy"></span><span class="cap">Красный гель-лак с блёстками</span></a>
+<a class="sitem" data-full="images/molochniy_na_korotkie_nogti_foto.jpeg"><span class="ph"><img src="images/molochniy_na_korotkie_nogti_prev.jpeg" alt="Молочный маникюр на коротких ногтях" loading="lazy"></span><span class="cap">Молочный на короткие ногти</span></a>
 </div>
 </div>
 <script src="js/site.js"></script>
 </body>
 </html>
-
