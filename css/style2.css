@@ -92,5 +92,13 @@ footer{padding:20px;text-align:center;font-size:13px;color:#b39088}
 .sgrid::-webkit-scrollbar{display:none}
 .sitem:nth-child(n+5){display:none}
 }
+/* ДИАГНОСТИКА: убрать после проверки */
+@media(max-width:760px){
+body::before{content:'CSS v4 активен';position:fixed;bottom:4px;right:4px;z-index:9999;background:#c96a55;color:#fff;font-size:12px;padding:4px 10px;border-radius:8px}
+.works,.sgrid{max-width:920px!important;margin:0 auto!important;padding:0 12px!important}
+.sgrid{display:grid!important;grid-template-columns:repeat(2,1fr)!important;gap:10px!important;height:auto!important;overflow:visible!important;scroll-snap-type:none!important}
+.sitem{margin:0!important;scroll-snap-align:none!important}
+.sitem:nth-child(n+5){display:none!important}
+}
 
 
