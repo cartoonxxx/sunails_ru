@@ -84,5 +84,13 @@ footer{padding:20px;text-align:center;font-size:13px;color:#b39088}
 .pgbar{justify-content:center}
 .pginfo{display:none}
 .pgnum{padding:8px 28px;font-size:16px}
+/* мобильная версия главной: сторис сеткой 2x2, ширина одинаковая с работами */
+@media(max-width:760px){
+.works,.sgrid{max-width:920px;margin:0 auto;padding:0 12px}
+.sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;height:auto;overflow:visible;scroll-snap-type:none}
+.sitem{margin:0;scroll-snap-align:none;scroll-snap-stop:normal}
+.sgrid::-webkit-scrollbar{display:none}
+.sitem:nth-child(n+5){display:none}
+}
 
 
