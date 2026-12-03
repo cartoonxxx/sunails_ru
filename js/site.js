@@ -34,5 +34,35 @@ if(g){
  render();
 }
 })();
+(function(){
+"use strict";
+var box=document.getElementById('random-tiles');
+if(!box)return;
+var works=[
+ {href:'work-1.html',img:'images/2.jpg',alt:'Персиковый маникюр с цветочным дизайном'},
+ {href:'work-2.html',img:'images/work-2-aquarelle.jpg',alt:'Акварельный пастельный дизайн ногтей'},
+ {href:'work-3.html',img:'images/work-3-sakura.jpg',alt:'Маникюр с веточкой сакуры на молочном фоне'},
+ {href:'work-4.html',img:'images/nudoviy_nejno_rozoviy_foto.jpeg',alt:'Нюдовый нежно-розовый маникюр'},
+ {href:'work-5.html',img:'images/sinie_vintajnie_stileti_foto.jpeg',alt:'Синие витражные стилеты'},
+ {href:'work-6.html',img:'images/kvadrat_plus_gel_lak_s_blestkami_foto.jpeg',alt:'Красный гель-лак с блёстками'},
+ {href:'work-7.html',img:'images/molochniy_na_korotkie_nogti_foto.jpeg',alt:'Молочный маникюр на коротких ногтях'},
+ {href:'work-8.html',img:'images/chetkii_kvadrat_na_korotkie_nogti_plus_dizain_ruchnaya_rospis_foto.jpeg',alt:'Квадратные ногти с ручной росписью'}
+];
+var KEY='sn-tiles-order',order=null;
+try{order=JSON.parse(sessionStorage.getItem(KEY)||'null')}catch(e){order=null}
+if(!order||order.length!==works.length){
+ order=works.map(function(_,i){return i});
+ for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=order[i];order[i]=order[j];order[j]=t}
+ try{sessionStorage.setItem(KEY,JSON.stringify(order))}catch(e){}
+}
+var tiles=[].slice.call(box.querySelectorAll('.tile'));
+tiles.forEach(function(tile,n){
+ var w=works[order[n]];
+ if(!w){tile.style.display='none';return}
+ tile.href=w.href;
+ var img=tile.querySelector('img');
+ img.src=w.img;img.alt=w.alt;
+});
+})();
 
 
