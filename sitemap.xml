@@ -1,22 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-<url><loc>https://sunails.ru/</loc>
- <image:image><image:loc>https://sunails.ru/images/2.jpg</image:loc><image:title>Персиковый маникюр с цветочным дизайном</image:title></image:image>
-</url>
+<url><loc>https://sunails.ru/</loc></url>
 <url><loc>https://sunails.ru/stories.html</loc>
  <image:image><image:loc>https://sunails.ru/images/nudoviy_nejno_rozoviy_foto.jpeg</image:loc><image:title>Нюдовый нежно-розовый маникюр</image:title></image:image>
+ <image:image><image:loc>https://sunails.ru/images/manikur_nudoviy_rozoviy_c_dizaynom_foto.jpeg</image:loc><image:title>Нюдовый розовый маникюр с дизайном</image:title></image:image>
+ <image:image><image:loc>https://sunails.ru/images/molochniy_ottenok_manikura_s_tsvetochnim_risunkom_foto.jpeg</image:loc><image:title>Молочный маникюр со стемпингом</image:title></image:image>
  <image:image><image:loc>https://sunails.ru/images/dlinnie_hernie_stileti_foto.jpeg</image:loc><image:title>Длинные чёрные стилеты</image:title></image:image>
+ <image:image><image:loc>https://sunails.ru/images/skvo_oval_na_korotkie_nogti_plus_dizain_slaider_foto.jpeg</image:loc><image:title>Скво овал на коротких ногтях со слайдером</image:title></image:image>
+ <image:image><image:loc>https://sunails.ru/images/chetkii_kvadrat_na_korotkie_nogti_plus_dizain_ruchnaya_rospis_foto.jpeg</image:loc><image:title>Квадрат на коротких ногтях с ручной росписью</image:title></image:image>
+ <image:image><image:loc>https://sunails.ru/images/sinie_vintajnie_stileti_foto.jpeg</image:loc><image:title>Синие витражные стилеты</image:title></image:image>
+ <image:image><image:loc>https://sunails.ru/images/kvadrat_plus_gel_lak_s_blestkami_foto.jpeg</image:loc><image:title>Красный гель-лак с блёстками</image:title></image:image>
+ <image:image><image:loc>https://sunails.ru/images/molochniy_na_korotkie_nogti_foto.jpeg</image:loc><image:title>Молочный маникюр на коротких ногтях</image:title></image:image>
 </url>
 <url><loc>https://sunails.ru/works.html</loc></url>
-<url><loc>https://sunails.ru/work-1.html</loc><image:image><image:loc>https://sunails.ru/images/2.jpg</image:loc></image:image></url>
-<url><loc>https://sunails.ru/work-2.html</loc><image:image><image:loc>https://sunails.ru/images/work-2-aquarelle.jpg</image:loc></image:image></url>
-<url><loc>https://sunails.ru/work-3.html</loc><image:image><image:loc>https://sunails.ru/images/work-3-sakura.jpg</image:loc></image:image></url>
-<url><loc>https://sunails.ru/work-4.html</loc><image:image><image:loc>https://sunails.ru/images/nudoviy_nejno_rozoviy_foto.jpeg</image:loc></image:image></url>
-<url><loc>https://sunails.ru/work-5.html</loc><image:image><image:loc>https://sunails.ru/images/sinie_vintajnie_stileti_foto.jpeg</image:loc></image:image></url>
-<url><loc>https://sunails.ru/work-6.html</loc><image:image><image:loc>https://sunails.ru/images/kvadrat_plus_gel_lak_s_blestkami_foto.jpeg</image:loc></image:image></url>
-<url><loc>https://sunails.ru/work-7.html</loc><image:image><image:loc>https://sunails.ru/images/molochniy_na_korotkie_nogti_foto.jpeg</image:loc></image:image></url>
-<url><loc>https://sunails.ru/work-8.html</loc><image:image><image:loc>https://sunails.ru/images/chetkii_kvadrat_na_korotkie_nogti_plus_dizain_ruchnaya_rospis_foto.jpeg</image:loc></image:image></url>
+<url><loc>https://sunails.ru/work-1.html</loc>
+ <image:image><image:loc>https://sunails.ru/images/nudoviy_nejno_rozoviy_foto.jpeg</image:loc><image:title>Нюдовый нежно-розовый маникюр</image:title></image:image></url>
+<url><loc>https://sunails.ru/work-2.html</loc>
+ <image:image><image:loc>https://sunails.ru/images/manikur_nudoviy_rozoviy_c_dizaynom_foto.jpeg</image:loc><image:title>Нюдовый розовый маникюр с дизайном</image:title></image:image></url>
+<url><loc>https://sunails.ru/work-3.html</loc>
+ <image:image><image:loc>https://sunails.ru/images/molochniy_ottenok_manikura_s_tsvetochnim_risunkom_foto.jpeg</image:loc><image:title>Молочный маникюр со стемпингом</image:title></image:image></url>
+<url><loc>https://sunails.ru/work-4.html</loc>
+ <image:image><image:loc>https://sunails.ru/images/dlinnie_hernie_stileti_foto.jpeg</image:loc><image:title>Длинные чёрные стилеты</image:title></image:image></url>
+<url><loc>https://sunails.ru/work-5.html</loc>
+ <image:image><image:loc>https://sunails.ru/images/skvo_oval_na_korotkie_nogti_plus_dizain_slaider_foto.jpeg</image:loc><image:title>Скво овал на коротких ногтях со слайдером</image:title></image:image></url>
+<url><loc>https://sunails.ru/work-6.html</loc>
+ <image:image><image:loc>https://sunails.ru/images/chetkii_kvadrat_na_korotkie_nogti_plus_dizain_ruchnaya_rospis_foto.jpeg</image:loc><image:title>Квадрат на коротких ногтях с ручной росписью</image:title></image:image></url>
+<url><loc>https://sunails.ru/work-7.html</loc>
+ <image:image><image:loc>https://sunails.ru/images/sinie_vintajnie_stileti_foto.jpeg</image:loc><image:title>Синие витражные стилеты</image:title></image:image></url>
+<url><loc>https://sunails.ru/work-8.html</loc>
+ <image:image><image:loc>https://sunails.ru/images/kvadrat_plus_gel_lak_s_blestkami_foto.jpeg</image:loc><image:title>Красный гель-лак с блёстками</image:title></image:image></url>
+<url><loc>https://sunails.ru/work-9.html</loc>
+ <image:image><image:loc>https://sunails.ru/images/molochniy_na_korotkie_nogti_foto.jpeg</image:loc><image:title>Молочный маникюр на коротких ногтях</image:title></image:image></url>
+<url><loc>https://sunails.ru/work-10.html</loc>
+ <image:image><image:loc>https://sunails.ru/images/2.jpg</image:loc><image:title>Персиковый маникюр с цветочным дизайном</image:title></image:image></url>
 <url><loc>https://sunails.ru/about.html</loc></url>
 <url><loc>https://sunails.ru/contacts.html</loc></url>
 </urlset>
