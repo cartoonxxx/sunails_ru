@@ -108,3 +108,10 @@ transition:transform .15s ease,box-shadow .15s ease}
 .btn-more:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(214,140,120,.34)}
 .btn-more:active{transform:translateY(0)}
 @media(max-width:760px){.btn-more{width:100%;padding:15px 20px}}
+/* Отступ для контента на мобильных (крошки, заголовки) */
+@media (max-width: 640px) {
+  .wrap.sec {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
