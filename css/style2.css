@@ -99,7 +99,7 @@ footer{padding:20px;text-align:center;font-size:13px;color:#b39088}
 .tiles.col .tile:nth-child(n+5){display:none}
 }
 .btn-more{
-display:block;margin:20px auto 0;padding:13px 44px;
+display:block;width:fit-content;margin:20px auto 0;padding:13px 44px;
 background:linear-gradient(135deg,#ff9a8a,#ffb199);
 color:#fff;font-weight:700;font-size:15px;letter-spacing:.4px;
 text-decoration:none;text-align:center;border:none;border-radius:999px;
