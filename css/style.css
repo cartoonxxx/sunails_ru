@@ -90,7 +90,8 @@ footer{padding:20px;text-align:center;font-size:13px;color:#b39088}
 .sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;height:auto;overflow:visible;scroll-snap-type:none}
 .sitem{margin:0;scroll-snap-align:none;scroll-snap-stop:normal}
 .sgrid::-webkit-scrollbar{display:none}
-.sitem:nth-child(n+5){display:none}
+
+  
 }
 /* главная: сторис сеткой 2x2, единая ширина с работами */
 @media(max-width:760px){
