@@ -70,10 +70,11 @@ article img{max-width:100%;height:auto;border-radius:16px;display:block;margin:1
 footer{padding:20px;text-align:center;font-size:13px;color:#b39088}
 .sheet{max-width:1060px;margin:28px auto 48px;background:rgba(255,252,248,.93);border-radius:30px;box-shadow:0 18px 50px rgba(90,40,40,.22),0 6px 18px rgba(90,40,40,.14);overflow:hidden;position:relative}
 @media(max-width:760px){.sheet{margin:4px 4px 20px;border-radius:16px}.hero{padding:18px 0 8px}.hero h1{font-size:28px}.tag{font-size:15px}.sec{padding:22px 0}.sec h2{font-size:22px}}
-.lb{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(30,12,12,.92);touch-action:none}
+.lb{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(30,12,12,.92);padding:24px;touch-action:none}
 .lb.open{display:flex}
-.lb img{max-width:96vw;max-height:96vh;object-fit:contain;border-radius:10px;touch-action:none}
+.lb img{max-width:calc(100vw - 48px);max-height:calc(100vh - 48px);width:auto;height:auto;object-fit:contain;border-radius:12px;touch-action:none}
 .lb::after{content:'✕';position:absolute;top:14px;right:18px;color:#fff;font-size:26px}
+
 /* самостоятельное центрирование списков */
 .works{max-width:920px;margin:0 auto}
 .similar{max-width:920px;margin:0 auto}
@@ -90,8 +91,7 @@ footer{padding:20px;text-align:center;font-size:13px;color:#b39088}
 .sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;height:auto;overflow:visible;scroll-snap-type:none}
 .sitem{margin:0;scroll-snap-align:none;scroll-snap-stop:normal}
 .sgrid::-webkit-scrollbar{display:none}
-
-  
+ 
 }
 /* главная: сторис сеткой 2x2, единая ширина с работами */
 @media(max-width:760px){
