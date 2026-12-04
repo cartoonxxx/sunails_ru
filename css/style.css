@@ -117,3 +117,7 @@ transition:transform .15s ease,box-shadow .15s ease}
     padding-right: 16px;
   }
 }
+/* Кнопки CTA на ПК: компактные, по центру */
+@media(min-width:761px){
+.cta{display:block;width:fit-content;margin-left:auto;margin-right:auto}
+}
