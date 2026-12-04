@@ -6,18 +6,31 @@ if(b&&m){
  b.addEventListener('click',function(e){e.stopPropagation();m.classList.toggle('open');});
  document.addEventListener('click',function(e){if(!m.contains(e.target))m.classList.remove('open');});
 }
-// Лайтбокс для фотографий
+// Лайтбокс для фотографий (+ системная кнопка «назад» закрывает фото)
 var lb=document.createElement('div');lb.className='lb';
 var im=document.createElement('img');im.alt='';
 lb.appendChild(im);document.body.appendChild(lb);
+var lbOpen=false; // открыто ли сейчас фото и добавлена ли запись в историю
+function closeLb(){
+ if(!lbOpen)return;
+ lb.classList.remove('open');im.src='';lbOpen=false;
+}
+function openLb(src){
+ im.src=src;lb.classList.add('open');lbOpen=true;
+ try{history.pushState({snPhoto:true},'');}catch(e){lbOpen=false;}
+}
 document.addEventListener('click',function(e){
  var t=e.target.closest('[data-full]');if(!t)return;
- e.preventDefault();im.src=t.getAttribute('data-full');lb.classList.add('open');
+ e.preventDefault();
+ if(!lbOpen)openLb(t.getAttribute('data-full'));
 });
-lb.addEventListener('click',function(){lb.classList.remove('open');im.src='';});
+lb.addEventListener('click',function(){
+ if(lbOpen){closeLb();try{history.back();}catch(e){}}
+});
 document.addEventListener('keydown',function(e){
- if(e.key==='Escape'&&lb.classList.contains('open')){lb.classList.remove('open');im.src='';}
+ if(e.key==='Escape'&&lbOpen){closeLb();try{history.back();}catch(e){}}
 });
+window.addEventListener('popstate',function(){closeLb();});
 // Пагинация на works.html
 var g=document.getElementById('worksGrid');
 if(g){
@@ -66,3 +79,4 @@ if(box){
  });
 }
 })();
+
