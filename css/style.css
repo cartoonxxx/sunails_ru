@@ -123,3 +123,7 @@ transition:transform .15s ease,box-shadow .15s ease}
 .lb-actions{padding:12px 12px 18px}
 .lb-actions a{flex:1 1 auto;text-align:center}
 }
+/* Единый мобильный отступ от краёв: только у .wrap, внутренним сеткам — ноль */
+@media(max-width:760px){
+.works,.sgrid,.similar,.pgbar,.tiles{padding:0}
+}
