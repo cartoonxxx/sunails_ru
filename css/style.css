@@ -4,7 +4,7 @@ img{max-width:100%}
 body{font-family:'Segoe UI',Verdana,sans-serif;color:#5a3a38;background:#f8ede8 url(images/shitflora.jpg) center/cover fixed no-repeat;min-height:100vh;overflow-x:hidden}
 @media(max-width:820px){body{background-attachment:scroll;background-position:top center}}
 .wrap{max-width:960px;margin:0 auto;padding:0 20px}
-@media(max-width:760px){.wrap{padding:0 12px}}
+@media(max-width:760px){.wrap{padding:0 18px}}
 .nav{background:rgba(255,255,255,.8);backdrop-filter:blur(6px);box-shadow:0 2px 14px rgba(214,140,120,.12);position:sticky;top:0;z-index:20;border-radius:30px 30px 0 0}
 .nav-in{max-width:960px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;position:relative}
 .logo{font-weight:800;font-size:20px;color:#c96a55;text-decoration:none}
@@ -107,15 +107,7 @@ transition:transform .15s ease,box-shadow .15s ease}
 .btn-more:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(214,140,120,.34)}
 .btn-more:active{transform:translateY(0)}
 @media(max-width:760px){.btn-more{width:100%;padding:15px 20px}}
-/* Мобильный отступ: только крошки и заголовок секции */
-@media (max-width: 640px) {
-  .wrap.sec > .crumbs,
-  .wrap.sec > h1,
-  .wrap.sec > h2 {
-    padding-left: 16px;
-    padding-right: 16px;
-  }
-}
+
 /* Кнопки на ПК: компактные, по центру */
 @media(min-width:761px){
 .btn-more,.cta{width:fit-content}
