@@ -54,7 +54,6 @@ footer{text-align:center;color:#b39088;font-size:13px;padding:18px}
     <div class="tick">✓</div>
     <h2>Заявка принята!</h2>
     <p style="color:#8a5a52;margin-top:8px">Мастер перезвонит вам в ближайшее время.</p>
-    <a class="back" href="stories.html">Вернуться</a>
   </div>
 </main>
 
@@ -86,8 +85,9 @@ document.getElementById("bookForm").addEventListener("submit", function(e){
   var phoneOk = phone.value.replace(/\D/g, "").length === 11;
   if (!(trapOk && nameOk && phoneOk)) return;
 
-    var q = "?name=" + encodeURIComponent(document.getElementById("name").value.trim())
+  var q = "?name=" + encodeURIComponent(document.getElementById("name").value.trim())
         + "&phone=" + encodeURIComponent(phone.value)
+        + "&service=" + encodeURIComponent(document.getElementById("service").value)
         + "&msg=" + encodeURIComponent(document.getElementById("msg").value.trim());
   fetch(RELAY + q, { mode: "no-cors" }).catch(function(){});
 
