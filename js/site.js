@@ -2,15 +2,15 @@
 "use strict";
 // Каталог работ: порядок = нумерация страниц
 var works=[
-  {href:'work-1.html',img:'images/nudoviy_nejno_rozoviy_foto.jpeg',alt:'Нюдовый нежно-розовый маникюр'},
-  {href:'work-2.html',img:'images/manikur_nudoviy_rozoviy_c_dizaynom_foto.jpeg',alt:'Нюдовый розовый маникюр с дизайном'},
-  {href:'work-3.html',img:'images/molochniy_ottenok_manikura_s_tsvetochnim_risunkom_foto.jpeg',alt:'Молочный маникюр со стемпингом'},
-  {href:'work-4.html',img:'images/dlinnie_hernie_stileti_foto.jpeg',alt:'Длинные чёрные стилеты'},
-  {href:'work-5.html',img:'images/skvo_oval_na_korotkie_nogti_plus_dizain_slaider_foto.jpeg',alt:'Скво овал на коротких ногтях со слайдером'},
-  {href:'work-6.html',img:'images/chetkii_kvadrat_na_korotkie_nogti_plus_dizain_ruchnaya_rospis_foto.jpeg',alt:'Квадратные ногти с ручной росписью'},
-  {href:'work-7.html',img:'images/sinie_vintajnie_stileti_foto.jpeg',alt:'Синие витражные стилеты'},
-  {href:'work-8.html',img:'images/kvadrat_plus_gel_lak_s_blestkami_foto.jpeg',alt:'Красный гель-лак с блёстками'},
-  {href:'work-9.html',img:'images/molochniy_na_korotkie_nogti_foto.jpeg',alt:'Молочный маникюр на коротких ногтях'},
+  {href:'work-1.html',img:'images/nudoviy_nejno_rozoviy_foto.webp',alt:'Нюдовый нежно-розовый маникюр'},
+  {href:'work-2.html',img:'images/manikur_nudoviy_rozoviy_c_dizaynom_foto.webp',alt:'Нюдовый розовый маникюр с дизайном'},
+  {href:'work-3.html',img:'images/molochniy_ottenok_manikura_s_tsvetochnim_risunkom_foto.webp',alt:'Молочный маникюр со стемпингом'},
+  {href:'work-4.html',img:'images/dlinnie_hernie_stileti_foto.webp',alt:'Длинные чёрные стилеты'},
+  {href:'work-5.html',img:'images/skvo_oval_na_korotkie_nogti_plus_dizain_slaider_foto.webp',alt:'Скво овал на коротких ногтях со слайдером'},
+  {href:'work-6.html',img:'images/chetkii_kvadrat_na_korotkie_nogti_plus_dizain_ruchnaya_rospis_foto.webp',alt:'Квадратные ногти с ручной росписью'},
+  {href:'work-7.html',img:'images/sinie_vintajnie_stileti_foto.webp',alt:'Синие витражные стилеты'},
+  {href:'work-8.html',img:'images/kvadrat_plus_gel_lak_s_blestkami_foto.webp',alt:'Красный гель-лак с блёстками'},
+  {href:'work-9.html',img:'images/molochniy_na_korotkie_nogti_foto.webp',alt:'Молочный маникюр на коротких ногтях'},
   {href:'work-10.html',img:'images/2.jpg',alt:'Персиковый маникюр с цветочным дизайном'}
 ];
 function shuffle(a){
