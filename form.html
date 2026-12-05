@@ -88,7 +88,6 @@ document.getElementById("bookForm").addEventListener("submit", function(e){
 
   var q = "?name=" + encodeURIComponent(document.getElementById("name").value.trim())
         + "&phone=" + encodeURIComponent(phone.value)
-        + "&service=" + encodeURIComponent(document.getElementById("service").value)
         + "&msg=" + encodeURIComponent(document.getElementById("msg").value.trim());
   fetch(RELAY + q, { mode: "no-cors" }).catch(function(){});
 
