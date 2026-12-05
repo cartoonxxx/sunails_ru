@@ -46,25 +46,6 @@
 </section>
 </div>
 <script src="js/site.js?v=4"></script>
- <script>
-(function(){
- var out=[];
- var w=document.querySelector('.wrap');
- out.push('.wrap найден: '+(w?'да':'НЕТ'));
- if(w){out.push('padding-left: '+getComputedStyle(w).paddingLeft)}
- [].forEach.call(document.styleSheets,function(s){
-  out.push('стиль: '+(s.href||'inline'));
-  try{out.push('  правил прочитано: '+s.cssRules.length)}catch(e){out.push('  не читается: '+e.message)}
- });
- (performance.getEntriesByType('resource')||[]).forEach(function(r){
-  if(r.name.indexOf('css')!==-1) out.push('запрос: '+r.name+' | статус: '+(r.responseStatus||'?')+' | байт: '+r.transferSize);
- });
- var d=document.createElement('pre');
- d.style.cssText='position:fixed;bottom:0;left:0;right:0;background:#fff;color:#000;font-size:12px;padding:8px;z-index:9999;white-space:pre-wrap';
- d.textContent=out.join('\n');
- document.body.appendChild(d);
-})();
-</script>
 </body>
 </html>
 
