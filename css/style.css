@@ -23,6 +23,7 @@ body{font-family:'Segoe UI',Verdana,sans-serif;color:#5a3a38;background:#f8ede8 
 .hero h1{font-size:42px;color:#c96a55;letter-spacing:1px}
 .tag{margin-top:10px;font-size:18px;color:#8a5a52}
 .sec{padding:30px 0}
+.wrap.sec{padding-top:30px;padding-bottom:30px}
 .sec h2{font-size:28px;color:#b3564e;margin-bottom:18px}
 .seemore{display:inline-block;margin-top:12px;font-size:14px;color:#c96a55;font-weight:700;text-decoration:none}
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
