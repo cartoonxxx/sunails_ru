@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="css/style.css?v=99">
+</head>
+<body>
+<div class="wrap"><p id="probe" style="background:#ffe0d0">ПРОБА</p></div>
+<pre id="out" style="font-size:14px;white-space:pre-wrap;padding:8px"></pre>
+<script>
+(function(){
+ var w=document.querySelector('.wrap');
+ var cs=getComputedStyle(w);
+ var links=[].map.call(document.styleSheets,function(s){return s.href||'inline'});
+ document.getElementById('out').textContent=
+  'padding-left: '+cs.paddingLeft+'\n'+
+  'max-width: '+cs.maxWidth+'\n'+
+  'innerWidth: '+window.innerWidth+'\n'+
+  'стилей подключено: '+links.length+'\n'+
+  links.join('\n');
+})();
+</script>
+</body>
+</html>
