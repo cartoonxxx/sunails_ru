@@ -86,7 +86,7 @@ document.getElementById("bookForm").addEventListener("submit", function(e){
   var phoneOk = phone.value.replace(/\D/g, "").length === 11;
   if (!(trapOk && nameOk && phoneOk)) return;
 
-  var q = "?name=" + encodeURIComponent(document.getElementById("name").value.trim())
+    var q = "?name=" + encodeURIComponent(document.getElementById("name").value.trim())
         + "&phone=" + encodeURIComponent(phone.value)
         + "&msg=" + encodeURIComponent(document.getElementById("msg").value.trim());
   fetch(RELAY + q, { mode: "no-cors" }).catch(function(){});
